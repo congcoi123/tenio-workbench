@@ -1,8 +1,17 @@
 # TenIO Workbench
 
-A static project generator for TenIO, LibGDX desktop, and browser Canvas. Choose Applications, Games, or Development, try the interactive preview, and download a starter ZIP. The generator runs in the browser and does not require an account, AI service, or API key.
+[Open TenIO Workbench](https://congcoi123.dev/tenio-workbench)
 
-The three templates share a small authoritative server. Grid Studio paints and erases tiles, Checkpoint Relay accepts only the next checkpoint, and Connection Lab toggles signals. The generated Java code uses Checkstyle, explicit imports, and a shared protocol module. Browser clients use native WebSocket and MessagePack. Desktop clients use the official Java SDK with Zero.
+A static project generator for TenIO and LibGDX on desktop and web. Choose Applications, Games, or Development, try the interactive preview, and download a starter ZIP. The generator runs in the browser and does not require an account, AI service, or API key.
+
+The three templates share a small authoritative server. Grid Studio paints and erases tiles, Checkpoint Relay accepts only the next checkpoint, and Connection Lab toggles signals. The generated Java code uses Checkstyle, explicit imports, and the TenIO Draw Maven layout. `shared` holds the protocol, `server` runs TenIO Core, and `client-core` holds the shared LibGDX app. `client-desktop` and `client-web` provide platform launchers and transport adapters. The browser client compiles with TeaVM and uses native WebSocket and MessagePack. Desktop clients use the official Java SDK with Zero.
+
+## Showcases
+
+- [Game Box Online](https://game-box-online.com)
+- [Gold Miner Online](https://www.youtube.com/watch?v=BBv5IQFHLjc)
+- [Brick Game Online](https://www.youtube.com/watch?v=nojkJMAfG6Y)
+- [TenIO Draw](https://github.com/tengames/tenio-draw), a vibe-coded collaborative drawing app. [Watch the demo](https://youtu.be/_4BLv9Fzpa4).
 
 ## Preview locally
 

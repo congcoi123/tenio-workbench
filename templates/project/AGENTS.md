@@ -6,8 +6,10 @@ Follow [the shared TenIO implementation references](guides/architecture.md) and
 Use [commands and events](docs/COMMANDS-AND-EVENTS.md) when adding client commands, login flow or event handlers.
 
 Keep server rules authoritative and preserve one shared protocol across the SDK's desktop Zero path and browser
-WebSocket/MessagePack. Verify changes with both clients in the same workspace. Follow the existing explicit imports,
-braces, naming and JavaDoc style. Android and iOS are optional. Keep application services outside TenIO Core.
+WebSocket/MessagePack. Verify changes with both clients in the same workspace. Follow the TenIO Draw formatting reference in the guide, including explicit imports, braces,
+four-space indentation, naming and JavaDocs. Android and iOS are optional. Keep application services outside TenIO Core.
 
-This starter uses a browser-native Canvas client. If migrating to a shared LibGDX renderer through TeaVM,
-keep MessagePack over WebSocket and prove browser-to-Core interoperability before replacing the working client.
+Follow the TenIO Draw module structure. Put screens, input, shared client state and the transport contract in
+`client-core`. Keep the official SDK and LWJGL3 in `client-desktop`, and keep TeaVM, browser APIs and MessagePack
+in `client-web`. The `shared` module contains the protocol. Use the generated README to build and serve the TeaVM
+bundle and verify it against the same TenIO server as desktop.

@@ -7,6 +7,7 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
  * Opens the desktop client.
  */
 public final class DesktopLauncher {
+
     private static final int WINDOW_WIDTH = 900;
     private static final int WINDOW_HEIGHT = 720;
     private static final String DEFAULT_ENDPOINT = "tcp://127.0.0.1:8032";

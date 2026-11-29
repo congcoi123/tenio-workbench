@@ -16,12 +16,14 @@ import com.tenio.client.ClientEvent;
 import com.tenio.client.ClientOptions;
 import com.tenio.client.TenioClient;
 import com.tenio.client.data.DataMap;
+
 import java.io.IOException;
 
 /**
  * Renders the board and pumps SDK events on the LibGDX render thread.
  */
 final class DesktopBoard extends ApplicationAdapter {
+
     private static final int EVENT_BUDGET = 64;
     private static final float WIDTH = 800f;
     private static final float HEIGHT = 640f;

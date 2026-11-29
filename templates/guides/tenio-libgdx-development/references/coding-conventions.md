@@ -20,6 +20,18 @@ Use these enterprise-style Java conventions for newly generated projects. There 
 
 Keep framework imports explicit, including annotation classes and SDK event types. Use explicit named static imports only when they improve clarity. Keep Java 7 SDK-compatible code free of records, pattern matching, lambdas and newer standard-library APIs; do not force Java 7 on a Java 21 server application.
 
+## TenIO Draw formatting reference
+
+Use four-space member indentation, explicit imports, braces, and a 120-column limit for new Java
+project code. Separate JDK imports from project and dependency imports with a blank line and
+leave a blank line after the class declaration before the member block. Prefer direct boolean
+expressions and returns, add a default to switch statements, and explain intentionally empty blocks
+where Checkstyle requires it. The starter keeps its existing JavaDoc and named-constant checks.
+
+The public TenIO Draw snapshot at commit `3504be1` is the reference. Some existing Draw web adapter
+classes use two spaces. Follow the local file style when editing those classes and apply the
+four-space baseline when generating Workbench Java sources.
+
 ## Include executable style enforcement
 
 Copy the bundled `assets/checkstyle.xml` and `assets/.editorconfig` into a new project's root as `checkstyle.xml` and `.editorconfig`. Keep the two configurations aligned. It enforces naming, explicit imports, braces, indentation, constants, whitespace and public/protected JavaDocs. Use a root Maven property resolving the configuration consistently from all modules. Keep source encoding UTF-8.

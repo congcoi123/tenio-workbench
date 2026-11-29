@@ -127,7 +127,7 @@ updateOutput();
 
 let manifestPromise;
 function loadManifest() {
-    manifestPromise ??= fetch(new URL('../templates/manifest.json', import.meta.url))
+    manifestPromise ??= fetch(new URL('../templates/manifest.json', import.meta.url), { cache: 'no-cache' })
         .then(response => {
             if (!response.ok) {
                 throw new Error('Starter files could not be loaded.');
@@ -149,7 +149,7 @@ function materialize(manifest, selected, title, javaPackage) {
     };
     const fill = text => text.replace(/@([A-Z_]+)@/g, (token, key) => values[key] ?? token);
     const project = Object.fromEntries(Object.entries(manifest.project).map(([path, content]) =>
-        [fill(path), path === 'web/msgpack.min.js' ? content : fill(content)]));
+        [fill(path), path.endsWith('/msgpack.min.js') ? content : fill(content)]));
     for (const [path, content] of Object.entries(manifest.skills[recipe.skill])) {
         project['.agents/skills/' + recipe.skill + '/' + path] = content;
     }

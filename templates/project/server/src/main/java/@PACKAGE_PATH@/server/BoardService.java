@@ -11,6 +11,7 @@ import com.tenio.core.handler.AbstractHandler;
  */
 @Component
 public final class BoardService extends AbstractHandler {
+
     private static final String FORMAT_PROPERTY = "workbench.messagePack";
     private static final String MODE = "@MODE@";
     private static final byte PAINTED_CELL = 1;

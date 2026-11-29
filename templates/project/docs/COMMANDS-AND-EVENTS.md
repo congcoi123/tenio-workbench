@@ -27,3 +27,7 @@ application's authentication and authorization.
 
 Test the new command from both clients. Verify the correct handler runs, malformed and unknown
 opcodes cannot mutate state, and the server produces a Zero reply for desktop and MessagePack for web.
+
+`client-core` receives format-independent transport callbacks and renders the board in LibGDX.
+`client-desktop` owns the manual SDK listener registration, while `client-web` adapts browser
+WebSocket events and MessagePack frames. Both launchers use the same `BoardGame`.

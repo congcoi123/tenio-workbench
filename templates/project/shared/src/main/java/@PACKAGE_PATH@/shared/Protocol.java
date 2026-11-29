@@ -4,6 +4,7 @@ package @PACKAGE@.shared;
  * Application wire fields and board dimensions.
  */
 public final class Protocol {
+
     public static final String OPERATION = "op";
     public static final String ACTION = "action";
     public static final String CELL = "cell";

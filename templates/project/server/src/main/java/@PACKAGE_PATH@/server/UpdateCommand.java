@@ -14,6 +14,7 @@ import com.tenio.core.entity.Player;
  */
 @ClientCommand(value = Protocol.UPDATE, name = "Update workspace")
 public final class UpdateCommand extends AbstractClientCommandHandler<Player, DataCollection> {
+
     @Autowired
     private BoardService board;
 
