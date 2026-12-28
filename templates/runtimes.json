@@ -2,7 +2,7 @@
     "standalone": {
         "SERVER_RUNTIME": "Standalone",
         "SERVER_OWNERSHIP": "TenIO starts the server and scans its own components.",
-        "SERVER_ARTIFACT": "tenio-core",
+        "SERVER_ARTIFACT": "tenio-runtime",
         "SERVER_MANAGED_DEPENDENCIES": "",
         "SERVER_PLUGIN": "            <plugin>\n                <groupId>org.codehaus.mojo</groupId>\n                <artifactId>exec-maven-plugin</artifactId>\n                <version>3.5.0</version>\n                <configuration>\n                    <mainClass>@PACKAGE@.server.ServerLauncher</mainClass>\n                </configuration>\n            </plugin>",
         "SERVER_RUN_COMMAND": "mvn -pl server exec:java",

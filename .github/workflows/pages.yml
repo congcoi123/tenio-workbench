@@ -26,6 +26,11 @@ jobs:
         run: |
           python3 scripts/build-manifest.py
           git diff --exit-code -- templates/manifest.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify generated starter ZIPs
+        run: node scripts/verify-starters.mjs
       - uses: actions/configure-pages@v5
       - name: Prepare public files
         run: |

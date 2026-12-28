@@ -4,7 +4,7 @@
 
 Write a short table of commands, required fields, legal phase, actor, room/entity target, execution mode, rate/burst, transport and result. Name protocol constants; do not scatter opcode numbers through UI or services.
 
-Keep connection/login separate from authenticated gameplay routing. Use named `@ClientCommand` handlers and a matching `ClientCommandPolicy`. Use ROOM for conflicting match actions that need room order, SESSION for connection-specific flows, and INLINE only for short work with explicit shared-state protection. Do not put game simulation behind an unbounded queue of input commands.
+Keep connection/login separate from authenticated gameplay routing. Use named `@ClientCommand` handlers and a matching `ClientCommandPolicy`. Use ROOM for conflicting match actions that need room order, PLAYER for ordered per-Player flows, and INLINE only for short work with explicit shared-state protection. Do not put game simulation behind an unbounded queue of input commands.
 
 Maintain authoritative match state in a domain/service object: participants, phase, revision, deadlines, entities and results. Protect a commit boundary. Schedule timeouts/ticks through an appropriate lifecycle-owned mechanism; `@Scheduled` interval methods are fixed-delay and are not automatically a fixed-step deterministic simulation loop.
 

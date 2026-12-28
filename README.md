@@ -8,11 +8,11 @@ The three templates share a small authoritative server. Grid Studio paints and e
 
 ## Choose the server mode
 
-Select a server mode before downloading. The ZIP includes the matching Maven dependency, startup code, and run instructions. All modes use TenIO Core 1.2.1 and Java 21.
+Select a server mode before downloading. The ZIP includes the matching Maven dependency, startup code, and run instructions. All modes use the TenIO 2.0.0 artifacts and Java 21. Until these artifacts are published, install the matching reactor and selected adapter into an isolated Maven repository.
 
 | Mode | Server dependency | Startup and component registration |
 | --- | --- | --- |
-| Standalone TenIO (default) | `tenio-core` | `@Bootstrap` and TenIO component scanning |
+| Standalone TenIO (default) | `tenio-runtime` | `@Bootstrap` and TenIO component scanning |
 | Spring Boot 4.2.0 | `tenio-spring-boot-starter` | Spring Boot lifecycle and TenIO's Spring annotation wrappers |
 | Micronaut 4.9.4 | `tenio-micronaut` | Micronaut context and singleton beans |
 | Quarkus 3.33.5 | `tenio-quarkus` | Quarkus JVM application and a CDI component list |
@@ -49,6 +49,12 @@ Open the generated project's root `BUILD-WITH-AI.md`, `AGENTS.md`, and `SKILL.md
 
 ## Maintain the templates
 
-Edit shared templates in `templates/project/` and server mode overrides in `templates/runtimes/` and `templates/runtimes.json`, then run `python scripts/build-manifest.py` before committing. Skill sources shipped with the site are under `templates/guides/`. The generated manifest is committed so GitHub Pages can publish the site without a build step.
+Edit shared templates in `templates/project/` and server mode overrides in `templates/runtimes/` and `templates/runtimes.json`, then run `python scripts/build-manifest.py` before committing. Skill sources shipped with the site are under `templates/guides/`. The generated manifest is committed so GitHub Pages can publish the site without a build step. Run `node scripts/verify-starters.mjs` with Node.js 22+ to exercise the actual ZIP materializer for all three recipes and five server modes. The current generated ZIP contains only the shared, server, client-core, client-desktop and client-web modules; dormant alternate client templates are not exported. For live runtime verification, use Java 21, Maven, Node.js 22+ and Python 3.11+ with an isolated repository containing the matching Core, four adapters and SDK artifacts:
+
+```sh
+python scripts/check-live-starters.py --maven-repo PATH_TO_TENIO_M2
+```
+
+Optionally pass `--core-receipt PATH_TO_RECEIPT_JSON` to require and verify the exact eight Core JAR hashes from a passed release gate. The script generates and extracts real ZIPs, builds all five server modes plus the shared desktop and TeaVM client, uses the official SDK for Stream/Zero and the generated browser MessagePack functions for a real Message connection, and confirms that both peers receive two committed edits at revision 2. Results and logs remain in a unique temporary directory (or pass `--output` with a new directory). This is headless network/packaging verification, not graphical rendering or production capacity acceptance.
 
 The vendored MessagePack library is `@msgpack/msgpack` 3.1.2. Its license is included with the generated browser client.

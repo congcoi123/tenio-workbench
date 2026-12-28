@@ -20,7 +20,8 @@ manifest = {
         name: {"tokens": tokens, "files": load_files(root / "runtimes" / name)}
         for name, tokens in runtime_config.items()
     },
-    "project": load_files(root / "project"),
+    "project": {path: text for path, text in load_files(root / "project").items()
+                if path.split("/", 1)[0] not in {"desktop", "web"}},
     "skills": {
         folder.name: load_files(folder)
         for folder in sorted((root / "guides").iterdir())

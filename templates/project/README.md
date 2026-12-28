@@ -56,12 +56,19 @@ Enable **Allow multiple instances** on the desktop configuration to test multipl
 per port. To build for the browser, run the Maven command above. `WebLauncher` is an entry point for compiled
 JavaScript and must run in the browser. After client code changes, run `mvn install` and rebuild the browser bundle.
 
-The Maven build uses TenIO Core 1.2.1, Java SDK 1.0.0 and LibGDX 1.14.2. If the TenIO artifacts cannot be resolved,
-check their publication status. To build from source, install the matching release of
-[TenIO Core](https://github.com/congcoi123/tenio-core) first with `mvn -Dgpg.skip=true install`. If you selected
-an integration, run the same goal with `-f` pointing to its POM under Core's `integrations/` directory.
-Reload the generated Maven project in IntelliJ after the install. The
-[TenIO Java Client SDK](https://github.com/congcoi123/tenio-java-client-sdk) has its own `sdk/pom.xml`.
+The Maven build uses TenIO 2.0.0, Java SDK 1.0.1 and LibGDX 1.14.2. If the TenIO artifacts cannot be resolved,
+check their publication status. Before publication, install the matching parent and reactor modules from
+[TenIO Core](https://github.com/congcoi123/tenio-core) into an isolated Maven repository using Java 21.
+For example, choose a new absolute directory for `PATH_TO_TENIO_M2`, then from the Core root run
+`mvn "-Dmaven.repo.local=PATH_TO_TENIO_M2" -Dgpg.skip=true install`. Use that same Maven repository
+option for the generated project's build and run commands. For a hosted mode, also install the
+matching adapter with `-f integrations/<mode>/pom.xml` and the same isolated repository.
+Do not replace a published 1.x dependency in another application.
+If SDK 1.0.1 is not published, use JDK 17 from the matching
+[TenIO Java Client SDK](https://github.com/congcoi123/tenio-java-client-sdk) checkout and run
+`mvn "-Dmaven.repo.local=PATH_TO_TENIO_M2" -Dgpg.skip=true -f sdk/pom.xml install`.
+The SDK itself targets Java 7; switch to JDK 21 again for the generated starter. Reload the
+generated Maven project in IntelliJ after the installs.
 
 ## Build further
 
@@ -69,7 +76,7 @@ See [Commands and events](docs/COMMANDS-AND-EVENTS.md) for component registratio
 Read [AGENTS.md](AGENTS.md) and the included **@SKILL@** skill. Start by implementing one additional interaction and
 trying it in both clients. Maven `validate` runs Checkstyle.
 
-The server binds to loopback by default. Before hosting remotely, add application authentication and authorization,
+The server binds to loopback by default with a named Stream (`game`, TCP 8032) and Message (`web`, WebSocket 8033) listener. No Datagram companion is needed by this board. Before hosting remotely, add application authentication and authorization,
 choose durable persistence and recovery semantics, and configure TLS/WSS. GitHub Pages can serve the contents of
 `client-web/target/webapp` over HTTPS. Enter the reachable WSS endpoint in the browser's connection field. Host the
 Java server separately.

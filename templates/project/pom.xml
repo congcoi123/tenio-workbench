@@ -12,6 +12,8 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
+        <tenio.version>2.0.0</tenio.version>
+        <tenio.sdk.version>1.0.1</tenio.sdk.version>
         <gdx.version>1.14.2</gdx.version>
         <gdx.teavm.version>1.6.2</gdx.teavm.version>
     </properties>
