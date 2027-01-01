@@ -18,7 +18,7 @@ public final class BoardService extends AbstractHandler {
     private static final byte RUNNER_CELL = 2;
     private static final byte SIGNAL_CELL = 3;
 
-    private final byte[] cells = new byte[Protocol.CELL_COUNT];
+    private final byte[] cells;
     private int runner;
     private long revision;
 
@@ -26,6 +26,7 @@ public final class BoardService extends AbstractHandler {
      * Creates the initial workspace.
      */
     public BoardService() {
+        this.cells = new byte[Protocol.CELL_COUNT];
         if ("relay".equals(MODE)) {
             cells[0] = RUNNER_CELL;
         }

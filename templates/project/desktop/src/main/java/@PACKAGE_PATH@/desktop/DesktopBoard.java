@@ -45,17 +45,22 @@ final class DesktopBoard extends ApplicationAdapter {
     private static final Color BACKGROUND = Color.valueOf("101119");
 
     private final String endpoint;
-    private final FitViewport viewport = new FitViewport(WIDTH, HEIGHT, new OrthographicCamera());
-    private final Vector2 pointer = new Vector2();
-    private byte[] cells = new byte[Protocol.CELL_COUNT];
+    private final FitViewport viewport;
+    private final Vector2 pointer;
+    private byte[] cells;
     private TenioClient client;
     private ShapeRenderer shapes;
     private SpriteBatch batch;
     private BitmapFont font;
-    private long revision = -1;
-    private String status = "Connecting";
+    private long revision;
+    private String status;
 
     DesktopBoard(String endpoint) {
+        this.viewport = new FitViewport(WIDTH, HEIGHT, new OrthographicCamera());
+        this.pointer = new Vector2();
+        this.cells = new byte[Protocol.CELL_COUNT];
+        this.revision = -1;
+        this.status = "Connecting";
         this.endpoint = endpoint;
     }
 

@@ -41,14 +41,14 @@ public final class BoardGame extends ApplicationAdapter implements TransportList
     private static final Color BACKGROUND = Color.valueOf("101119");
 
     private final NetworkTransport transport;
-    private final FitViewport viewport = new FitViewport(WIDTH, HEIGHT, new OrthographicCamera());
-    private final Vector2 pointer = new Vector2();
-    private byte[] cells = new byte[Protocol.CELL_COUNT];
+    private final FitViewport viewport;
+    private final Vector2 pointer;
+    private byte[] cells;
     private ShapeRenderer shapes;
     private SpriteBatch batch;
     private BitmapFont font;
-    private long revision = -1;
-    private String status = "Connecting";
+    private long revision;
+    private String status;
     private boolean reconnectRequested;
 
     /**
@@ -57,6 +57,11 @@ public final class BoardGame extends ApplicationAdapter implements TransportList
      * @param transport desktop or browser transport
      */
     public BoardGame(NetworkTransport transport) {
+        this.viewport = new FitViewport(WIDTH, HEIGHT, new OrthographicCamera());
+        this.pointer = new Vector2();
+        this.cells = new byte[Protocol.CELL_COUNT];
+        this.revision = -1;
+        this.status = "Connecting";
         this.transport = transport;
     }
 

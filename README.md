@@ -4,7 +4,7 @@
 
 A static project generator for TenIO and LibGDX on desktop and web. Choose Applications, Games, or Development, try the interactive preview, and download a starter ZIP. The generator runs in the browser and does not require an account, AI service, or API key.
 
-The three templates share a small authoritative server. Grid Studio paints and erases tiles, Checkpoint Relay accepts only the next checkpoint, and Connection Lab toggles signals. The generated Java code uses Checkstyle, explicit imports, and the TenIO Draw Maven layout. `shared` holds the protocol, `server` runs TenIO Core, and `client-core` holds the shared LibGDX app. `client-desktop` and `client-web` provide platform launchers and transport adapters. The browser client compiles with TeaVM and uses native WebSocket and MessagePack. Desktop clients use the official Java SDK with Zero.
+The three templates share a small authoritative server. Grid Studio paints and erases tiles, Checkpoint Relay accepts only the next checkpoint, and Connection Lab toggles signals. The generated Java code uses Checkstyle, explicit imports, constructor-owned instance initialization, guarded server diagnostics, and the TenIO Draw Maven layout. The bundled AGENTS.md and coding guide document the SDK/client logging exception. `shared` holds the protocol, `server` runs TenIO Core, and `client-core` holds the shared LibGDX app. `client-desktop` and `client-web` provide platform launchers and transport adapters. The browser client compiles with TeaVM and uses native WebSocket and MessagePack. Desktop clients use the official Java SDK with Zero.
 
 ## Choose the server mode
 

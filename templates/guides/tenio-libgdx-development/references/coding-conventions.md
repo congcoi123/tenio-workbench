@@ -15,10 +15,55 @@ Use these enterprise-style Java conventions for newly generated projects. There 
 | Layout | Four-space indentation, eight-space continuation, 120-column lines, one statement per line, one top-level type per file and braces on all control-flow bodies. |
 | Types | Use explicit types in public APIs. Prefer explicit local types unless `var` is already conventional and the inferred type is immediately clear. Respect the target Java version. |
 | Documentation | Document public/protected types, constructors and methods, parameters, returns and relevant exceptions. Explain ownership, thread safety and ordering when material. Use inherited docs for true overrides where appropriate. |
-| Design | Keep fields private, use constructor injection where the framework supports it, prefer immutable domain values, and separate handler/service/domain/transport/persistence responsibilities. Do not add framework-incompatible constructors. |
-| Errors/logging | Catch expected exceptions at a meaningful boundary, retain causes, close resources and log actionable lifecycle/failure information without credentials or per-frame noise. |
+| Design | Keep fields private, initialize instance-owned state in constructors, use constructor injection where supported, prefer immutable values, and separate handler/service/domain/transport/persistence responsibilities. Do not add framework-incompatible constructors. |
+| Errors/logging | Use TenIO Common AbstractLogger/SystemLogger where appropriate; guard the matching log level before constructing arguments. Retain causes, close resources and log actionable lifecycle/failure information without credentials or per-frame noise. |
 
 Keep framework imports explicit, including annotation classes and SDK event types. Use explicit named static imports only when they improve clarity. Keep Java 7 SDK-compatible code free of records, pattern matching, lambdas and newer standard-library APIs; do not force Java 7 on a Java 21 server application.
+
+## Constructor initialization and logging
+
+- Initialize instance-owned fields in constructors, including test fixtures and generated
+  examples. Keep field declarations separate from assignment. A delegating constructor uses
+  `this(...)` and the terminal constructor initializes the fields exactly once, in their original
+  initialization order after superclass construction. Static constants and class-owned shared
+  state remain static; interface constants, implicit JVM defaults and anonymous classes that
+  cannot declare constructors are not violations.
+- Prefer constructor injection, while respecting the host container's injection contract.
+  Do not move resources that require an active lifecycle into constructors: for example,
+  LibGDX GPU resources still initialize in `create()`, socket connections open in the
+  connection lifecycle, and framework-managed fields initialize through their documented hook.
+- For server/framework diagnostics, extend TenIO Common `AbstractLogger` or `SystemLogger`
+  when the type can appropriately inherit; otherwise compose a dedicated instance. A serialized
+  value or an enum must not inherit logger getters merely to log a failure. The common backend
+  itself encapsulates logging-provider creation.
+- Check `isDebugEnabled()`, `isTraceEnabled()`, `isInfoEnabled()`, `isWarnEnabled()` or
+  `isErrorEnabled()` before preparing arguments, concatenating/formatting messages, constructing
+  diagnostic objects or acquiring pooled log builders. Internal logger checks are a second
+  defense, not a substitute for guarding the call site. Do not hide required work, counters,
+  callbacks, exception recovery, shutdown or resource release inside a diagnostic guard.
+- Do not use `System.getLogger()`, raw platform logger factories or `printStackTrace()` in
+  TenIO server/framework production classes. Deliberate user-facing command output and
+  test/benchmark evidence are not diagnostic logs. Do not log untrusted payloads, credentials,
+  recovery tokens or arbitrary exception content in network diagnostics.
+- The Java Client SDK itself retains its independent logging approach and Java 7 compatibility;
+  apply the constructor convention there, but do not add a TenIO Common or server Log4j dependency
+  for logging. Desktop/mobile/browser client adapters use a supported platform logging mechanism
+  where needed, checking its level when available. Do not force server logging dependencies into
+  TeaVM/LibGDX clients.
+
+For example, a server component can defer diagnostic construction:
+
+```java
+if (isDebugEnabled()) {
+    debug("BOARD_UPDATE", "Revision: ", state.revision());
+}
+```
+
+This is separate from incrementing the revision or committing the update, which must happen
+independently of log settings. The bundled Checkstyle MatchXpath rule rejects named-class or enum instance-field initializers
+and instance initializer blocks. Include an appropriate source guard check in the server
+verification lifecycle, and verify meaningful behavior with diagnostics disabled. Checkstyle
+alone is not proof of correct guard control flow or initialization order.
 
 ## TenIO Draw formatting reference
 
@@ -64,7 +109,7 @@ Add the plugin under `build/plugins`, not only `pluginManagement`, so checks act
         <encoding>UTF-8</encoding>
         <consoleOutput>true</consoleOutput>
         <failOnViolation>true</failOnViolation>
-        <includeTestSourceDirectory>false</includeTestSourceDirectory>
+        <includeTestSourceDirectory>true</includeTestSourceDirectory>
     </configuration>
     <executions>
         <execution>

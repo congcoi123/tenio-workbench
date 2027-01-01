@@ -17,4 +17,15 @@ bundle and verify it against the same TenIO server as desktop.
 The selected server mode is **@SERVER_RUNTIME@**. @SERVER_OWNERSHIP@
 Keep this lifecycle when extending the starter.
 
+Initialize instance-owned fields in constructors, including tests and fixtures. Use a single
+terminal constructor after any `this(...)` delegation; preserve initialization order and keep static
+constants, container injection and explicitly lifecycle-owned resources where they belong.
+For server diagnostics, extend or compose TenIO Common AbstractLogger/SystemLogger; check the
+matching enabled level before constructing arguments. Keep state mutations, callbacks and
+cleanup independent of logging. Do not use raw platform logger factories or printStackTrace
+for framework diagnostics. Preserve the Java Client SDK's independent logging and Java 7
+compatibility; do not introduce server logging dependencies to desktop/web/mobile clients.
+Use the applicable platform's guarded logger in those clients. Add a source convention check
+to the project's normal verification lifecycle.
+
 Use the current named transport XML, typed ConnectionAdmission and Player lifecycle. Do not add old Session or fixed-worker compatibility code. Use dedicated documented constants and explicit imports, and maintain current application guides with source changes.

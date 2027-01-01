@@ -31,7 +31,7 @@ Treat polished **desktop and web** clients as the default deliverable. Keep Andr
 
 ## Enforce Java code quality
 
-Use descriptive enterprise-style Java naming, explicit individual imports (including named static imports), private fields, named constants and complete public/protected JavaDocs. Use four-space indentation and braces for all control flow in new projects. Apply the shared development skill's coding-conventions reference and bundled Checkstyle configuration; include build-time enforcement in generated code rather than only describing a style. Inspect and preserve existing project checks, avoiding unrelated formatting changes or new `package-info.java` files.
+Use descriptive enterprise-style Java naming, explicit individual imports (including named static imports), private fields, named constants and complete public/protected JavaDocs. Use four-space indentation and braces for all control flow in new projects. Initialize instance-owned state in constructors, guard TenIO server diagnostics before constructing arguments, and preserve the independent SDK/client logging boundary. Apply the shared development skill's coding-conventions reference and bundled Checkstyle configuration; include build-time enforcement in generated code rather than only describing a style. Inspect and preserve existing project checks, avoiding unrelated formatting changes or new `package-info.java` files.
 
 ## Build and verify
 
